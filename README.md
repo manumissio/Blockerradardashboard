@@ -1,23 +1,38 @@
+# Blocker Radar Dashboard
 
-  # Blocker Radar Dashboard
+This is a code bundle for Blocker Radar Dashboard. The original project is available at https://www.figma.com/design/gwXwnfBi3uOT1EmkCELPxL/Blocker-Radar-Dashboard.
 
-  This is a code bundle for Blocker Radar Dashboard. The original project is available at https://www.figma.com/design/gwXwnfBi3uOT1EmkCELPxL/Blocker-Radar-Dashboard.
+## Running locally
 
-  ## Running the code
+1. Install dependencies:
+   `npm i`
+2. Start dev server:
+   `npm run dev`
+3. Run a production build check:
+   `npm run build`
 
-  Run `npm i` to install the dependencies.
+## GitHub Pages (Project Site)
 
-  Run `npm run dev` to start the development server.
+This repo is configured as a project site and deploys from GitHub Actions.
 
-  ## GitHub Pages (Project Site)
+- Expected URL: `https://manumissio.github.io/Blockerradashboard/`
+- Vite base path: `/Blockerradashboard/` (configured in `vite.config.ts`)
+- Deployment workflow: `.github/workflows/deploy-pages.yml`
 
-  This repo is configured as a project site and deploys from GitHub Actions.
+### One-time GitHub setup
 
-  Expected URL:
-  `https://manumissio.github.io/Blockerradardashboard/`
+1. Go to `Settings` -> `Pages`.
+2. Under `Build and deployment`, set `Source` to `GitHub Actions`.
+3. Push to `main` (or run the workflow manually) to trigger deploy.
 
-  Setup in GitHub:
-  1. Go to `Settings` -> `Pages`.
-  2. Under `Build and deployment`, set `Source` to `GitHub Actions`.
-  3. Push to `main` to trigger deployment.
-  
+### Troubleshooting Pages
+
+- Blank page with `.../src/main.tsx` 404:
+  - Pages is serving source files instead of the Vite build output.
+  - Ensure `.github/workflows/static.yml` is not present.
+  - Ensure only `.github/workflows/deploy-pages.yml` is active for Pages deploys.
+- `Site not found · GitHub Pages`:
+  - Re-check `Settings -> Pages` source is `GitHub Actions`.
+  - Re-run the deploy workflow from the Actions tab.
+- Stale page after successful deploy:
+  - Hard refresh or open `https://manumissio.github.io/Blockerradashboard/?v=1`.
