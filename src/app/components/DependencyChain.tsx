@@ -21,7 +21,7 @@ export function DependencyChain({ dependencies, highlightedDependencies }: Depen
   const workstreams = Array.from(new Set(dependencies.map(d => d.workstream)));
 
   return (
-    <div className="bg-white border rounded p-4 h-full flex flex-col">
+    <div className="bg-white border rounded p-4 h-full min-h-0 flex flex-col overflow-hidden">
       <div className="mb-4">
         <h2 className="text-sm font-medium mb-1">Dependency Chain</h2>
         <p className="text-xs text-neutral-500">
@@ -31,7 +31,7 @@ export function DependencyChain({ dependencies, highlightedDependencies }: Depen
         </p>
       </div>
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 min-h-0 overflow-y-auto">
         <div className="space-y-4">
           {workstreams.map(workstream => {
             const workstreamDeps = dependencies.filter(d => d.workstream === workstream);

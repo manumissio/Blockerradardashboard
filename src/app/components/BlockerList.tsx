@@ -30,13 +30,13 @@ export function BlockerList({ blockers, selectedBlockerId, onBlockerSelect }: Bl
   const sortedBlockers = [...blockers].sort((a, b) => (b.impact * b.urgency) - (a.impact * a.urgency));
 
   return (
-    <div className="bg-white border rounded p-4 h-full flex flex-col">
+    <div className="bg-white border rounded p-4 h-full min-h-0 flex flex-col overflow-hidden">
       <div className="mb-3">
         <h2 className="text-sm font-medium mb-1">Ranked Blockers</h2>
         <p className="text-xs text-neutral-500">{blockers.length} active items by risk score</p>
       </div>
 
-      <ScrollArea className="flex-1">
+      <ScrollArea className="flex-1 min-h-0">
         <div className="space-y-2 pr-3">
           {sortedBlockers.map((blocker) => {
             const riskScore = blocker.impact * blocker.urgency;

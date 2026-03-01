@@ -87,7 +87,7 @@ export default function App() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-neutral-100">
+    <div className="h-screen flex flex-col bg-neutral-100 overflow-hidden">
       {/* Row 1: Filter Header */}
       <FilterHeader
         selectedTypes={selectedTypes}
@@ -99,7 +99,7 @@ export default function App() {
       {/* Row 2: Two-Column Main Area */}
       <div className="grid grid-cols-2 gap-6 px-6 pt-6 h-[45vh] min-h-[400px]">
         {/* Left: Risk Radar */}
-        <div className="h-full">
+        <div className="h-full min-h-0 overflow-hidden">
           <RiskRadar
             blockers={filteredBlockers}
             selectedBlockerId={selectedBlockerId}
@@ -108,7 +108,7 @@ export default function App() {
         </div>
 
         {/* Right: Blocker List */}
-        <div className="h-full">
+        <div className="h-full min-h-0 overflow-hidden">
           <BlockerList
             blockers={filteredBlockers}
             selectedBlockerId={selectedBlockerId}
@@ -118,8 +118,8 @@ export default function App() {
       </div>
 
       {/* Row 3: Dependency Chain - fills remaining space minus action bar */}
-      <div className="flex-1 px-6 py-6 pb-20 overflow-hidden">
-        <div className="h-full">
+      <div className="flex-1 min-h-0 px-6 py-6 pb-20 overflow-hidden">
+        <div className="h-full min-h-0">
           <DependencyChain
             dependencies={mockDependencies}
             highlightedDependencies={highlightedDependencies}

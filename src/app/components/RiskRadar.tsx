@@ -43,7 +43,7 @@ export function RiskRadar({ blockers, selectedBlockerId, onBlockerSelect }: Risk
   };
 
   return (
-    <div className="bg-white border rounded p-4 h-full flex flex-col">
+    <div className="bg-white border rounded p-4 h-full min-h-0 flex flex-col overflow-hidden">
       <div className="mb-3">
         <h2 className="text-sm font-medium mb-1">Risk Radar</h2>
         <p className="text-xs text-neutral-500">Impact vs. Time-to-Impact (Urgency)</p>
